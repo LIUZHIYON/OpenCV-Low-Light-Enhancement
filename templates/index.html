@@ -1,0 +1,97 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Low-Light Enhancer</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="app">
+        <header class="toolbar">
+            <h1>Low-Light Enhancer</h1>
+            <span class="subtitle">OpenCV Image & Video Enhancement</span>
+        </header>
+
+        <main class="main">
+            <!-- Upload Panel -->
+            <section class="panel upload-panel" id="uploadPanel">
+                <div class="upload-zone" id="uploadZone">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    <p>Drag & drop an image or video, or click to browse</p>
+                    <input type="file" id="fileInput" accept="image/*,video/*" hidden>
+                    <div class="file-types">Supported: JPG, PNG, BMP, TIFF, MP4, AVI, MOV, MKV</div>
+                </div>
+            </section>
+
+            <!-- Editor Panel (hidden initially) -->
+            <div class="workspace hidden" id="workspace">
+                <!-- Controls -->
+                <aside class="sidebar">
+                    <div class="control-group">
+                        <label class="control-label">Method</label>
+                        <div class="method-select" id="methodSelect">
+                            <button class="method-btn active" data-method="clahe">CLAHE</button>
+                            <button class="method-btn" data-method="gamma">Gamma</button>
+                            <button class="method-btn" data-method="msrcr">MSRCR</button>
+                            <button class="method-btn" data-method="adaptive">Adaptive</button>
+                            <button class="method-btn" data-method="he">HE</button>
+                        </div>
+                    </div>
+
+                    <div class="control-group" id="claheParams">
+                        <label class="control-label">Clip Limit <span id="clipVal">3.0</span></label>
+                        <input type="range" id="clipLimit" min="0.5" max="10" step="0.5" value="3.0">
+                        <label class="control-label">Tile Size <span id="tileVal">8</span></label>
+                        <input type="range" id="tileGrid" min="4" max="16" step="2" value="8">
+                    </div>
+
+                    <div class="control-group hidden" id="gammaParams">
+                        <label class="control-label">Gamma <span id="gammaVal">1.5</span></label>
+                        <input type="range" id="gamma" min="0.5" max="4.0" step="0.1" value="1.5">
+                    </div>
+
+                    <div class="control-group" id="adaptiveParams">
+                        <label class="control-label">Alpha <span id="alphaVal">1.3</span></label>
+                        <input type="range" id="alpha" min="0.5" max="3.0" step="0.1" value="1.3">
+                        <label class="control-label">Beta <span id="betaVal">40</span></label>
+                        <input type="range" id="beta" min="0" max="120" step="5" value="40">
+                    </div>
+
+                    <button class="btn btn-primary" id="processBtn">Enhance</button>
+                    <button class="btn btn-secondary" id="autoParamsBtn">Auto Params</button>
+                    <button class="btn btn-outline" id="downloadBtn" disabled>Save Result</button>
+                    <button class="btn btn-outline" id="resetBtn">New File</button>
+                </aside>
+
+                <!-- Preview Area -->
+                <div class="preview-area">
+                    <div class="compare-view">
+                        <div class="view-pane" id="originalPane">
+                            <div class="pane-label">Original</div>
+                            <div class="image-container">
+                                <img id="originalImg" src="" alt="Original">
+                                <video id="originalVideo" controls hidden></video>
+                                <div class="placeholder" id="originalPlaceholder">Upload a file to begin</div>
+                            </div>
+                        </div>
+                        <div class="view-pane" id="resultPane">
+                            <div class="pane-label">Enhanced <span id="methodLabel"></span></div>
+                            <div class="image-container">
+                                <img id="resultImg" src="" alt="Result" hidden>
+                                <video id="resultVideo" controls hidden></video>
+                                <div class="placeholder" id="resultPlaceholder">Process to see result</div>
+                            </div>
+                            <div class="progress-bar hidden" id="progressBar">
+                                <div class="progress-fill" id="progressFill"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

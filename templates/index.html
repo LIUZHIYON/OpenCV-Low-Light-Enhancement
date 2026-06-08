@@ -18,16 +18,19 @@
             <section class="panel upload-panel" id="uploadPanel">
                 <div class="upload-zone" id="uploadZone">
                     <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                    <p>Drag & drop an image or video, or click to browse</p>
+                    <p>Drag andamp; drop an image or video, or click to browse</p>
                     <input type="file" id="fileInput" accept="image/*,video/*" hidden>
                     <div class="file-types">Supported: JPG, PNG, BMP, TIFF, MP4, AVI, MOV, MKV</div>
                 </div>
             </section>
 
-            <!-- Editor Panel (hidden initially) -->
+            <!-- Editor Panel -->
             <div class="workspace hidden" id="workspace">
-                <!-- Controls -->
                 <aside class="sidebar">
+                    <button class="btn btn-auto" id="autoBtn">Auto Enhance</button>
+
+                    <div class="divider"></div>
+
                     <div class="control-group">
                         <label class="control-label">Method</label>
                         <div class="method-select" id="methodSelect">
@@ -59,9 +62,19 @@
                     </div>
 
                     <button class="btn btn-primary" id="processBtn">Enhance</button>
-                    <button class="btn btn-secondary" id="autoParamsBtn">Auto Params</button>
+                    <button class="btn btn-secondary hidden" id="analyzeBtn">Analyze</button>
                     <button class="btn btn-outline" id="downloadBtn" disabled>Save Result</button>
                     <button class="btn btn-outline" id="resetBtn">New File</button>
+
+                    <!-- Analysis info card -->
+                    <div class="analysis-card hidden" id="analysisCard">
+                        <div class="ac-header">Analysis</div>
+                        <div class="ac-row"><span>Brightness</span><span id="acLevel">-</span></div>
+                        <div class="ac-row"><span>Mean</span><span id="acMean">-</span></div>
+                        <div class="ac-row"><span>Std</span><span id="acStd">-</span></div>
+                        <div class="ac-row"><span>Dark ratio</span><span id="acDark">-</span></div>
+                        <div class="ac-row"><span>Method</span><span id="acMethod">-</span></div>
+                    </div>
                 </aside>
 
                 <!-- Preview Area -->
